@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "SHADE AR"
+git branch -M main
+git remote add origin https://harish200504-arch.github.io/virtual-try-on/
+git push -u origin main

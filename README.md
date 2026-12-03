@@ -57,7 +57,7 @@ shade-ar/
 │  └─ main.jsx
 ├─ index.html
 ├─ package.json
-├─ vite.config.js                 # base '/' locally, '/shade-ar/' in production
+├─ vite.config.js                 # relative base: works with any repo name
 └─ .gitignore
 ```
 
@@ -91,7 +91,7 @@ npm run build
 npm run preview
 ```
 
-Then open <http://localhost:4173/shade-ar/>. The production build uses the `/shade-ar/` base path, just like GitHub Pages.
+Then open <http://localhost:4173/>.
 
 > **Testing on a phone:** `npm run dev` prints a Network URL, but phones block the camera on plain `http://` addresses.
 > To test on a phone, use the deployed GitHub Pages site, which is HTTPS.
@@ -127,7 +127,7 @@ https://YOUR-USERNAME.github.io/shade-ar/
 
 The workflow installs dependencies, builds with Vite, checks that the MediaPipe WASM and model are in `dist/`, and deploys `dist/` with the official `actions/upload-pages-artifact` and `actions/deploy-pages` actions.
 
-> If you name the repository something other than `shade-ar`, change `REPO_NAME` in `vite.config.js` to match.
+> The build uses relative paths, so any repository name works (for example `virtual-try-on`).
 
 ## Camera permissions
 
@@ -147,4 +147,4 @@ The workflow installs dependencies, builds with Vite, checks that the MediaPipe 
 | `npm install` | Installs dependencies and prepares the MediaPipe files |
 | `npm run dev` | Starts the dev server at http://localhost:5173 |
 | `npm run build` | Builds the production site into `dist/` |
-| `npm run preview` | Serves the built site at http://localhost:4173/shade-ar/ |
+| `npm run preview` | Serves the built site at http://localhost:4173/ |

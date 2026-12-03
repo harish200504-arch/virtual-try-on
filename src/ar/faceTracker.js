@@ -1,6 +1,7 @@
 import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
 
-const BASE = import.meta.env.BASE_URL; // '/' in dev, '/shade-ar/' on GitHub Pages
+// Resolve the (relative) Vite base into an absolute URL so MediaPipe can load its files.
+const BASE = new URL(import.meta.env.BASE_URL, document.baseURI).href;
 const MP_VERSION = '0.10.14'; // keep in sync with package.json
 
 // Files bundled with the site (copied by scripts/setup-mediapipe.mjs)...
